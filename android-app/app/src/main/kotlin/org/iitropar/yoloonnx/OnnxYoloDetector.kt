@@ -77,7 +77,7 @@ internal class OnnxYoloDetector(
         try {
             val inputValues = mapOf(inputName to input)
             session.run(inputValues).use { result ->
-                val output = result.get(outputName) as? OnnxTensor
+                val output = result.get(0) as? OnnxTensor
                     ?: error("The ONNX model output is not a tensor.")
                 val featureRows = output.asFeatureRows()
                 return YoloPostprocessor.decode(
